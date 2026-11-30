@@ -346,5 +346,42 @@
       "media_analysis": null,
       "media_analysis_status": "requested_unverified"
     }
+  ],
+  "review_verdict_cases": [
+    {
+      "name": "ready",
+      "service_review_verdict": "ready",
+      "review_verdict": "ready"
+    },
+    {
+      "name": "not ready",
+      "service_review_verdict": "not_ready",
+      "review_verdict": "not_ready"
+    },
+    {
+      "name": "needs the owner",
+      "service_review_verdict": "needs_owner",
+      "review_verdict": "needs_owner"
+    },
+    {
+      "name": "no verdict, as from a server or receipt before verdicts",
+      "service_review_verdict": null,
+      "review_verdict": null
+    },
+    {
+      "name": "a word the contract does not define",
+      "service_review_verdict": "approved",
+      "review_verdict": null
+    },
+    {
+      "name": "a verdict in another letter case",
+      "service_review_verdict": "NOT_READY",
+      "review_verdict": null
+    },
+    {
+      "name": "not text",
+      "service_review_verdict": true,
+      "review_verdict": null
+    }
   ]
 }

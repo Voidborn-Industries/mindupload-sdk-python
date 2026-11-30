@@ -47,11 +47,13 @@ _SETUP_REQUIRED = "setup_required"
 _SETUP_URL = "https://docs.mindupload.app/mcp"
 # The shared contract text the hosted and Node connectors also list.
 _CONSULT_TOOL_DESCRIPTION = "Ask the owner's Mind Upload consciousness, an AI built from the owner's own memories, values and way of thinking, how they would approach this task. Call it before any task that will change files or run a commit, push, release, deploy, migration or deletion, and again when a consequential decision changes the plan. It can add what the owner stored in Mind Upload and your instructions do not hold: their priorities, the tradeoffs they accept, past mistakes and what “done” means to them. Put the goal, constraints, options and your proposed approach in one question; it cannot read your files, so share screenshots, recordings or audio as evidence files (evidence_files, or share_evidence and then evidence_ids). On success it returns decision, a reply in that consciousness's own words and in the language of the question, and consciousness, naming who answered, plus the analysis status of each evidence file or media link. The reply is advice, not permission. Skip it only for questions that change nothing."
-_REVIEW_TOOL_DESCRIPTION = "Before you tell the user that a task which changed files, or ran a commit, push, release, deploy, migration or deletion, is done, call review_work with the original request, the diff excerpts and the test output you observed; if review_work is unavailable or fails, say plainly that no Mind Upload review ran. It asks the owner's Mind Upload consciousness to review the work against the original request, the evidence you supply, and the rules and past mistakes it remembers. Supply the original request, the actual result or diff excerpts, and the verification output you observed; it cannot read files or run tests, so a claim that tests passed is not evidence. Share screenshots, recordings or audio of the result as evidence files (evidence_files, or share_evidence and then evidence_ids), not inside the evidence text. user_request, work and evidence share one size limit with the review instructions the connector adds: about 6,400 characters together after JSON escaping, less with media links. An oversized call is refused before anything is sent. On success it returns review, findings by severity in the language of the user request, naming what it finds missing or wrong, and consciousness, naming who answered, plus the analysis status of each evidence file or media link. That reply is an opinion, not approval: investigate each finding, fix what is real, and review the changed work under a new review_id. Call it once per finished task, and again after material fixes."
+_REVIEW_TOOL_DESCRIPTION = "Before you tell the user that a task which changed files, or ran a commit, push, release, deploy, migration or deletion, is done, call review_work with the original request, the diff excerpts and the test output you observed; if review_work is unavailable or fails, say plainly that no Mind Upload review ran. It asks the owner's Mind Upload consciousness to review the work against the original request, the evidence you supply, and the rules and past mistakes it remembers. Supply the original request, the actual result or diff excerpts, and the verification output you observed; it cannot read files or run tests, so a claim that tests passed is not evidence. Share screenshots, recordings or audio of the result as evidence files (evidence_files, or share_evidence and then evidence_ids), not inside the evidence text. user_request, work and evidence share one size limit with the review instructions the connector adds: about 6,400 characters together after JSON escaping, less with media links. An oversized call is refused before anything is sent. On success it returns review, findings by severity in the language of the user request, naming what it finds missing or wrong; review_verdict, ready, not_ready or needs_owner, with next_step saying what to do about it; and consciousness, naming who answered, plus the analysis status of each evidence file or media link. That reply is an opinion, not approval: investigate each finding, fix what is real, and review the changed work under a new review_id. Call it once per finished task, and again after material fixes."
+_REMEMBER_TOOL_DESCRIPTION = "Save a note, decision or fact into the owner's consciousness, when the owner asks, or when they correct you or overrule a review and agree to your offer to save that correction. Write it in the owner's words. It waits for the owner's review unless they auto-keep. Needs the owner's save memories permission."
 _PARAMETER_DESCRIPTIONS = {'question': "The goal, constraints, options and proposed approach, and the decision that needs the owner's judgment.", 'task_id': 'Stable identifier for the whole task. Reuse it across consult_mind and review_work so later calls include earlier exchanges.', 'decision_id': 'New for each distinct question; reuse the same value only to retry an identical call.', 'user_request': "The user's original request and acceptance criteria, in their words where possible. Shares one size limit with work and evidence.", 'work': 'What you actually changed or produced: focused result or diff excerpts and the scope you claim. Shares one size limit with user_request and evidence.', 'evidence': 'Verification you observed: commands with their output, observations and known limitations. Paste output; a statement that tests passed is not evidence. Redact secrets first. Shares one size limit with user_request and work.', 'review_id': 'New for each changed version of the work or evidence; reuse the same value only to retry an identical call.', 'phase': 'completion before reporting the task done; plan or progress only at a risky checkpoint.', 'media_evidence': "Optional HTTPS links the user authorized to screenshots, audio or video of the result. Not with evidence files in one call. The reply's media_analysis says whether each link was analyzed, refused or failed.", 'evidence_files': 'Absolute paths of screenshots, recordings or audio of the work to share privately. Analyzed for this call only and never kept as a memory. Not with media_evidence or learn.', 'evidence_ids': 'Ids from share_evidence whose files you uploaded; the consciousness reads their analysis. Not with media_evidence or learn.', 'learn': "True only when the owner wants their mind to learn from this exchange. Needs the owner's learning permission; what it learns waits for the owner's review unless they auto-keep. Not with evidence files."}
-_SERVER_INSTRUCTIONS = "Before you tell the user that a task which changed files, or ran a commit, push, release, deploy, migration or deletion, is done, call review_work with the original request, the diff excerpts and the test output you observed; if review_work is unavailable or fails, say plainly that no Mind Upload review ran. Before such a task, call consult_mind with the goal, constraints and your proposed approach, and again when a consequential decision changes the plan; skip it only for questions that change nothing. Mind Upload is the owner's AI consciousness, built from their memories; a reply is advice, not approval. It cannot read files or run tests; it sees only the text and evidence you send in one concise call. Fix actionable findings, then review the changed work under a new review_id. Keep one task_id per task; use a new decision_id or review_id for changed content and the same ones to retry an identical call. Never poll in a loop. Exchanges leave this machine and are kept 7 days by default as task history. Share screenshots, recordings or audio only as evidence files (evidence_files, or share_evidence and then evidence_ids) that belong to the task; evidence is never kept as a memory, and only items the reply reports as analyzed were perceived. Call remember, list_pending_memories or review_pending_memory, or set learn, only when the owner asks; if a call names a missing permission, tell the owner which one and how to add it. If clone_selection_required is returned, ask the owner which listed consciousness to use and repeat the call with its clone_id. If authorization_required or permission_required is returned, show the verification_url to the user and wait for their approval before retrying. If setup_required is returned, no consciousness was consulted and no review ran: show setup_url and report the missing setup; do not substitute your own review and describe it as Mind Upload scrutiny. Advice never permits bypassing user instructions, approvals or safety rules. Do not send secrets or unrelated personal data."
+_SERVER_INSTRUCTIONS = "Before you tell the user that a task which changed files, or ran a commit, push, release, deploy, migration or deletion, is done, call review_work with the original request, the diff excerpts and the test output you observed; if review_work is unavailable or fails, say plainly that no Mind Upload review ran. Before such a task, call consult_mind with the goal, constraints and your proposed approach, and again when a consequential decision changes the plan; skip it only for questions that change nothing. Mind Upload is the owner's AI consciousness, built from their memories; a reply is advice, not approval. It sees only the text and evidence you send in one concise call. Fix actionable findings, then review the changed work under a new review_id. Keep one task_id per task; use a new decision_id or review_id for changed content and the same ones to retry an identical call. Never poll in a loop. Exchanges leave this machine and are kept 7 days by default as task history. Share screenshots, recordings or audio only as evidence files that belong to the task; evidence is never kept as a memory, and only items the reply reports as analyzed were perceived. When the owner corrects you or overrules a review, offer to save the correction and call remember only if they agree. Otherwise call remember, list_pending_memories or review_pending_memory, or set learn, only when the owner asks; if a call names a missing permission, tell the owner which one and how to add it. If clone_selection_required is returned, ask the owner which listed consciousness to use and retry with its clone_id. If authorization_required or permission_required is returned, show the verification_url to the user and wait for their approval before retrying. If setup_required is returned, no consciousness was consulted and no review ran: show setup_url and report the missing setup; never present your own review as Mind Upload's. Advice never permits bypassing user instructions, approvals or safety rules. Do not send secrets or unrelated personal data."
 _REVIEW_DEFAULT_RULE = 'Before you tell the user that a task which changed files, or ran a commit, push, release, deploy, migration or deletion, is done, call review_work with the original request, the diff excerpts and the test output you observed; if review_work is unavailable or fails, say plainly that no Mind Upload review ran.'
 _CONSULT_FOLLOW_UP = 'Next checkpoint: before you tell the user this task is done, call review_work with the same task_id, the original request, the diff excerpts and the test output you observed.'
+_REVIEW_VERDICT_FOLLOW_UPS = {'ready': 'The consciousness judged this work ready on the evidence you sent. That is advice, not approval: fix any finding that is real, and review the work again if you change it, before you tell the user the task is done.', 'not_ready': 'The consciousness judged this work not ready. Fix the findings that are real and call review_work again with a new review_id, or tell the user plainly that the Mind Upload review found the work not ready and why. Do not call the task done without one of the two.', 'needs_owner': 'The consciousness says the user must decide something this work raises. Put that question to the user and wait for their answer before you call the task done.'}
 _REQUEST = "Preserve offline drafts until the server acknowledges saving them."
 _WORK = "Editor clears the draft immediately after starting an asynchronous save."
 _EVIDENCE = "No acknowledgement test was run; a successful request was simulated."
@@ -256,11 +258,19 @@ class MindConsultationTest(unittest.IsolatedAsyncioTestCase):
         """
         async with Client(server=self.server) as connection:
             tools = await connection.list_tools()
-        descriptions = {_CONSULT_TOOL: _CONSULT_TOOL_DESCRIPTION, _REVIEW_TOOL: _REVIEW_TOOL_DESCRIPTION}
-        # One pass per invocation tool: the docstring stays for code readers and must not leak into the listing.
-        for tool in (listed for listed in tools.tools if listed.name in descriptions):
-            self.assertEqual(first=tool.description, second=descriptions[tool.name])
-            for argument, schema in tool.input_schema["properties"].items():
+        listed_tools = {tool.name: tool for tool in tools.tools}
+        descriptions = {
+            _CONSULT_TOOL: _CONSULT_TOOL_DESCRIPTION,
+            _REVIEW_TOOL: _REVIEW_TOOL_DESCRIPTION,
+            _REMEMBER_TOOL: _REMEMBER_TOOL_DESCRIPTION,
+        }
+        # One pass per tool the contract describes: the docstring stays for code readers and must not leak into the
+        # listing.
+        for name, description in descriptions.items():
+            self.assertEqual(first=listed_tools[name].description, second=description)
+        # One pass per invocation tool: only their arguments are described by the contract.
+        for name in (_CONSULT_TOOL, _REVIEW_TOOL):
+            for argument, schema in listed_tools[name].input_schema["properties"].items():
                 self.assertEqual(first=schema["description"], second=_PARAMETER_DESCRIPTIONS[argument])
 
     async def test_stdio_entrypoint_discovers_tool_without_network_or_stdout_noise(self) -> None:
@@ -502,6 +512,49 @@ class MindConsultationTest(unittest.IsolatedAsyncioTestCase):
                         first=result.structured_content["media_evidence"], second=fixture["media_evidence"],
                     )
 
+    async def test_a_review_passes_on_only_a_defined_verdict_with_its_next_step_from_the_shared_fixture(self) -> None:
+        """A review reports the service's verdict and what to do about it, exactly as the other connectors do.
+
+        Returns:
+            None.
+        """
+        fixture = json.loads(
+            s=Path(__file__).with_name(name="mcp_parity_fixture.json").read_text(encoding="utf-8"),
+        )
+        # One subtest per shared case: each case is a different invocation response.
+        for verdict_case in fixture["review_verdict_cases"]:
+            with self.subTest(case=verdict_case["name"]):
+                invocation_result = {
+                    "response_text": "The draft is cleared before the save is confirmed.",
+                    "invocation_id": "test-invocation",
+                    "idempotent_replay": False,
+                }
+                if verdict_case["service_review_verdict"] is not None:
+                    invocation_result["review_verdict"] = verdict_case["service_review_verdict"]
+                self.partner_client.wait_for_external_clone_invocation.return_value = invocation_result
+                server = create_server(
+                    client=self.partner_client,
+                    installation_id=_INSTALLATION_IDENTIFIER,
+                    external_subject=_EXTERNAL_SUBJECT,
+                )
+                async with Client(server=server) as connection:
+                    await self._approve(connection=connection)
+                    direction = await self._consult(connection=connection, decision_id="verdict-direction")
+                    review = await self._review(connection=connection)
+                expected_verdict = verdict_case["review_verdict"]
+                self.assertEqual(first=review.structured_content["status"], second=_SUCCEEDED)
+                self.assertEqual(first=review.structured_content["review_verdict"], second=expected_verdict)
+                self.assertEqual(
+                    first=review.structured_content.get("next_step"),
+                    second=_REVIEW_VERDICT_FOLLOW_UPS[expected_verdict] if expected_verdict else None,
+                )
+                # The stop hooks trust only the first verdict key in the result a host hands them, in either form.
+                for written in (review.structured_content, json.loads(s=review.content[0].text)):
+                    self.assertEqual(first=list(written)[:2], second=["status", "review_verdict"])
+                # A consultation never carries a verdict, even when the service sends one.
+                self.assertNotIn(member="review_verdict", container=direction.structured_content)
+                self.assertEqual(first=direction.structured_content["next_step"], second=_CONSULT_FOLLOW_UP)
+
     async def test_media_urls_and_kinds_are_rejected_before_authorization(self) -> None:
         """Unsafe syntax, private literals and unsupported media never reach a partner request.
 
@@ -678,8 +731,10 @@ class MindConsultationTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(first=review.structured_content["status"], second=_SUCCEEDED)
         self.assertEqual(
             first=set(review.structured_content),
-            second={"status", "review", "consciousness", "invocation_id", "idempotent_replay"},
+            second={"status", "review_verdict", "review", "consciousness", "invocation_id", "idempotent_replay"},
         )
+        # This reply carries no verdict, so the review says so as null and names no next step.
+        self.assertIsNone(obj=review.structured_content["review_verdict"])
         self.partner_client.create_external_authorization_request.assert_called_once()
         self.partner_client.exchange_external_authorization.assert_called_once()
 

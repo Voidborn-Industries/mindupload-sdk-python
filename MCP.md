@@ -155,12 +155,12 @@ expose the same tools and owner consent flow. With
 [Node.js](https://nodejs.org/en/download) installed, the pinned launch command is:
 
 ```sh
-npx --yes --package mindupload@1.20.1 mindupload-mcp
+npx --yes --package mindupload@1.20.2 mindupload-mcp
 ```
 
 The server speaks MCP over standard input and output; add it to your host as a
 command-based server instead of typing into that terminal. For example,
-`codex mcp add mindupload -- npx --yes --package mindupload@1.20.1 mindupload-mcp`.
+`codex mcp add mindupload -- npx --yes --package mindupload@1.20.2 mindupload-mcp`.
 
 ### Python alternative
 
@@ -168,7 +168,7 @@ If you prefer the Python server, [uv](https://docs.astral.sh/uv/getting-started/
 can install it and obtain a compatible interpreter:
 
 ```sh
-uvx --python ">=3.11" --from "mindupload[mcp]==1.20.1" mindupload-mcp
+uvx --python ">=3.11" --from "mindupload[mcp]==1.20.2" mindupload-mcp
 ```
 
 Use `uvx` and the arguments above in place of the Node command in your host.
@@ -176,7 +176,7 @@ Use `uvx` and the arguments above in place of the Node command in your host.
 ### Existing Python installation
 
 ```sh
-python -m pip install "mindupload[mcp]==1.20.1"
+python -m pip install "mindupload[mcp]==1.20.2"
 python -m mindupload.mcp
 ```
 
@@ -225,6 +225,10 @@ chat message:
   gives the supporting excerpt, the correction and how to verify it. Then come
   the remaining unknowns and a readiness assessment limited to the supplied
   evidence.
+- A review also returns `review_verdict`: `ready`, `not_ready` or
+  `needs_owner`, or `null` when the answer gave none. Its `next_step` says what
+  the agent should do: fix the findings and review again, tell you plainly that
+  the review found the work not ready, or put the open question to you.
 - When one of your memories backs a finding or a direction, the reply says so
   and cites it, for example "I remember: …". A finding that rests on general
   engineering practice instead says "Not from my memory, but as a general
@@ -250,7 +254,9 @@ never show server instructions, so give yours the rule where it always reads it.
 The plugin does it. Its hook notices file edits and `git commit`, `git push`,
 `gh release` and `gh pr create` commands; when the agent then tries to finish
 without calling `review_work`, the hook reminds it once and lets the next stop
-through. When you enable the plugin, Claude Code asks about the option
+through. When the last review answered `not_ready` or `needs_owner`, the hook
+likewise holds one stop to say what that verdict asks for. When you enable the
+plugin, Claude Code asks about the option
 **Remind the agent to ask for a review**, which is on unless you turn it off.
 The hook runs wherever Claude Code does: in sh, in Git Bash on Windows, and in
 PowerShell on Windows without Git Bash. Without the plugin, add the rule to
@@ -409,9 +415,10 @@ These need permissions that start ticked when you approve the connection.
 Untick any you do not want this agent to use:
 
 - **Save memories** (`clone:upload`): when you ask, `remember` saves a note,
-  decision or fact into your mind. It waits for your review unless you chose to
-  keep such memories automatically. Saving the same text again returns the
-  earlier result.
+  decision or fact into your mind. When you correct the agent or overrule a
+  review, the agent offers to save that correction, and saves it only if you
+  say yes. It waits for your review unless you chose to keep such memories
+  automatically. Saving the same text again returns the earlier result.
 - **Review pending memories** (`clone:review`): `list_pending_memories` shows
   memories waiting for your review; `review_pending_memory` approves, rejects or
   rewrites one, exactly as you decide. Each decision names the memory's

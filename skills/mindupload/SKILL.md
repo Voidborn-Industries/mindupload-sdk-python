@@ -49,9 +49,11 @@ assumption. Review once per finished task, and again after material fixes. Keep 
 of the supplied material. Retry an unfinished call with identical arguments;
 changed work or evidence requires a new `review_id`.
 
-Change the owner's memories only when the owner asks. `remember` saves a note,
-decision or fact they want kept; it waits for their review unless they keep
-such memories automatically. To go through memories waiting for review, call
+When the owner corrects you or overrules a review, offer to save that
+correction as a memory, in their words, and call `remember` only if they agree.
+Otherwise change the owner's memories only when the owner asks. `remember` saves
+a note, decision or fact they want kept; it waits for their review unless they
+keep such memories automatically. To go through memories waiting for review, call
 `list_pending_memories`, show them to the owner, and call `review_pending_memory`
 with exactly the decision the owner made and the listed `content_revision`;
 never decide for them. Set `learn: true` on `consult_mind` or `review_work` only
@@ -75,7 +77,10 @@ Interpret the response honestly:
   establish that the work is correct or approved. A review lists findings by
   severity. A finding that cites "I remember: …" rests on the owner's memory;
   the others rest on the evidence you supplied. Each unknown it names is
-  evidence still to gather, never approval.
+  evidence still to gather, never approval. Follow the review's `next_step`:
+  after `not_ready`, fix what is real and review again, or tell the user plainly
+  that the review found the work not ready; after `needs_owner`, ask the user
+  before calling the task done. `ready` is still advice, not approval.
 - The host asks the owner to sign in to Mind Upload: let the owner complete it
   in the browser; never sign in or approve on their behalf. If a call is refused
   because nobody has signed in yet, ask the owner to sign in from the host (in

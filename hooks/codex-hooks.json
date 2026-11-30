@@ -17,8 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${PLUGIN_ROOT}/hooks/review_gate.sh\" codex clear",
-            "commandWindows": "set ReadByCmdOnly =' & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"%PLUGIN_ROOT%/hooks/review_gate.ps1\" -HostName codex -Action clear & exit '\n& ([scriptblock]::Create([IO.File]::ReadAllText(\"${PLUGIN_ROOT}/hooks/review_gate.ps1\"))) -HostName codex -Action clear",
+            "command": "sh \"${PLUGIN_ROOT}/hooks/review_gate.sh\" codex reviewed",
+            "commandWindows": "set ReadByCmdOnly =' & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"%PLUGIN_ROOT%/hooks/review_gate.ps1\" -HostName codex -Action reviewed & exit '\n& ([scriptblock]::Create([IO.File]::ReadAllText(\"${PLUGIN_ROOT}/hooks/review_gate.ps1\"))) -HostName codex -Action reviewed",
             "timeout": 10
           }
         ]

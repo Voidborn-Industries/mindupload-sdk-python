@@ -74,7 +74,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo `# <#` >/dev/null\nsh \"${CLAUDE_PLUGIN_ROOT}/hooks/review_gate.sh\" claude clear\nexit\n#> > $null\n& ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/review_gate.ps1\"))) -HostName claude -Action clear",
+            "command": "echo `# <#` >/dev/null\nsh \"${CLAUDE_PLUGIN_ROOT}/hooks/review_gate.sh\" claude reviewed\nexit\n#> > $null\n& ([scriptblock]::Create([IO.File]::ReadAllText(\"${CLAUDE_PLUGIN_ROOT}/hooks/review_gate.ps1\"))) -HostName claude -Action reviewed",
             "timeout": 10
           }
         ]
